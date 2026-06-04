@@ -1,0 +1,54 @@
+# ─── Unity ────────────────────────────────────────────────
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+.gradle/
+
+# Asset meta files: solo se ignoran si el asset también se ignora
+!/[Uu]nity/[Aa]ssets/**/*.meta
+
+# Autogenerados de Unity
+/[Uu]nity/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# ─── IDEs ─────────────────────────────────────────────────
+.vs/
+.idea/
+.consulo/
+ExportedObj/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.tmp
+
+# ─── Builds / binarios (van en Releases o LFS, no en el repo) ──
+*.apk
+*.aab
+*.app
+*.ipa
+crashlytics-build.properties
+
+# ─── Secretos (NUNCA subir) ───────────────────────────────
+google-services.json
+**/Firebase*.json
+*.keystore
+*.env
+
+# ─── Sistema operativo ────────────────────────────────────
+.DS_Store
+Thumbs.db

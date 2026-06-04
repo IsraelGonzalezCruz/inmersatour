@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InmersaTour — Reparto de Tareas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101D33; --ink2:#1C3052; --gold:#C8A24A; --gold-d:#A9842F; --gold-l:#F3E9CF;
+    --slate:#54melodía; --slate:#54627A; --muted:#8A98AD; --line:#E5EAF1; --bg:#EEF1F6; --card:#fff;
+    --r1:#2E6FB0; --r2:#C8A24A; --r3:#1E9E62;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;line-height:1.5;font-size:10pt;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .doc{max-width:880px;margin:0 auto;padding:16px;}
+  .sheet{background:var(--card);box-shadow:0 1px 3px rgba(16,29,51,.08),0 14px 36px rgba(16,29,51,.07);border-radius:14px;overflow:hidden;}
+
+  /* Header / brand */
+  .head{background:linear-gradient(135deg,#0D1A30 0%,#1C3052 60%,#11203A 100%);color:#fff;padding:26px 30px;position:relative;overflow:hidden;}
+  .head::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(200,162,74,.34),transparent 70%);}
+  .brand{display:flex;align-items:center;gap:11px;position:relative;}
+  .logo{width:34px;height:34px;position:relative;transform:rotate(45deg);background:linear-gradient(135deg,var(--gold),#E6C97A);border-radius:7px;box-shadow:0 0 0 4px rgba(200,162,74,.18);}
+  .logo::after{content:"";position:absolute;inset:8px;border:2px solid #0D1A30;border-radius:3px;}
+  .bn{font-weight:800;font-size:14pt;letter-spacing:-.01em;}
+  .bn small{display:block;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:7pt;letter-spacing:.26em;color:var(--gold);margin-top:1px;}
+  .head h1{font-size:18pt;font-weight:800;margin-top:16px;letter-spacing:-.01em;position:relative;}
+  .head .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;position:relative;font-size:8.5pt;color:#C2D0E4;}
+  .head .meta b{color:#fff;}
+  .head .mission{position:relative;margin-top:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:9px 13px;font-size:9pt;color:#E7EEF8;}
+  .head .mission b{color:var(--gold);}
+
+  .body{padding:22px 30px 26px;}
+  .sech{font-size:8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin:0 0 10px;}
+  .sech.mt{margin-top:22px;}
+
+  /* Role cards */
+  .roles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;}
+  .role{border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;flex-direction:column;}
+  .role .top{padding:11px 13px;color:#fff;}
+  .role.a .top{background:linear-gradient(135deg,#2E6FB0,#244F86);}
+  .role.b .top{background:linear-gradient(135deg,#BE972F,#8E6E20);}
+  .role.c .top{background:linear-gradient(135deg,#1E9E62,#157A4A);}
+  .role .rn{font-family:'JetBrains Mono',monospace;font-size:7pt;letter-spacing:.16em;opacity:.85;text-transform:uppercase;}
+  .role .rt{font-size:11pt;font-weight:800;margin-top:2px;line-height:1.1;}
+  .role .who{font-size:8pt;margin-top:4px;background:rgba(255,255,255,.18);display:inline-block;padding:2px 8px;border-radius:20px;font-weight:600;}
+  .role .in{padding:11px 13px;flex:1;}
+  .chk{list-style:none;font-size:8.6pt;color:var(--slate);}
+  .chk li{position:relative;padding-left:16px;margin:5px 0;}
+  .chk li::before{content:"";position:absolute;left:0;top:3px;width:9px;height:9px;border:1.5px solid var(--gold);border-radius:3px;}
+  .chk li b{color:var(--ink);}
+  .role .foot{border-top:1px solid var(--line);padding:8px 13px;display:flex;justify-content:space-between;align-items:center;background:#FAFBFD;}
+  .role .hrs{font-family:'JetBrains Mono',monospace;font-size:8pt;font-weight:600;color:var(--ink);}
+  .prac{font-size:6.6pt;font-weight:700;color:#fff;background:var(--ink);border-radius:20px;padding:2px 7px;letter-spacing:.03em;}
+  .deliver{font-size:7.6pt;color:var(--slate);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);}
+  .deliver b{color:var(--gold-d);}
+
+  /* shared + flow */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px;}
+  .box{background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .box h4{font-size:9pt;margin-bottom:6px;}
+  .box ul{list-style:none;font-size:8.4pt;color:var(--slate);}
+  .box li{margin:4px 0;padding-left:14px;position:relative;}
+  .box li::before{content:"▸";position:absolute;left:0;color:var(--gold-d);}
+
+  .timeline{display:flex;gap:8px;margin-top:6px;}
+  .tl{flex:1;background:#F8FAFC;border:1px solid var(--line);border-radius:9px;padding:9px 11px;}
+  .tl .t{font-family:'JetBrains Mono',monospace;font-size:7pt;color:var(--gold-d);font-weight:600;}
+  .tl .d{font-size:8.2pt;color:var(--slate);margin-top:3px;}
+  .tl .d b{color:var(--ink);}
+
+  .dod{background:#FBF7EC;border:1px solid #EAD9A8;border-left:3px solid var(--gold);border-radius:9px;padding:11px 14px;margin-top:6px;font-size:8.8pt;color:var(--slate);}
+  .dod b{color:var(--ink);}
+  .dod .mono{color:var(--gold-d);}
+
+  .pageftr{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:20px;padding-top:10px;font-size:7.5pt;color:var(--muted);}
+
+  @media print{body{background:#fff;font-size:9pt;}.doc{max-width:none;padding:0;}.sheet{box-shadow:none;border-radius:0;}@page{size:A4;margin:10mm;}.roles,.grid2,.timeline{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="doc"><div class="sheet">
+
+  <!-- HEADER -->
+  <div class="head">
+    <div class="brand">
+      <div class="logo"></div>
+      <div class="bn">InmersaTour<small>V R · A R   S T U D I O</small></div>
+    </div>
+    <h1>Plan de Tareas — Demo Recorrido VR/AR Inmobiliario</h1>
+    <div class="meta">
+      <span>📅 <b>Sprint:</b> 6 h por persona (máx.)</span>
+      <span>👥 <b>Equipo:</b> González · Méndez · Mijangos</span>
+      <span>🎯 <b>Doble entrega:</b> tarea de la materia + producto vendible</span>
+    </div>
+    <div class="mission">🧭 <b>Misión:</b> construir <b>un</b> recorrido demo de una propiedad: bonito, que cumpla la rúbrica (Cardboard + 2 pantallas + 3 prácticas) y sirva para vender a inmobiliarias.</div>
+  </div>
+
+  <div class="body">
+    <div class="sech">Roles y tareas (sugeridos · intercambiables)</div>
+    <div class="roles">
+
+      <!-- ROL 1 -->
+      <div class="role a">
+        <div class="top">
+          <div class="rn">Rol 1</div>
+          <div class="rt">VR &amp; Interacción</div>
+          <div class="who">Méndez</div>
+        </div>
+        <div class="in">
+          <ul class="chk">
+            <li>Escena <b>Cardboard</b> (cámara estéreo) — reusar Hello Cardboard</li>
+            <li><b>Retícula/gaze</b>: se llena en 2 s al fijar la mirada y dispara la acción</li>
+            <li><b>Teletransporte</b>: marcadores de piso → mirar → mover la cámara</li>
+            <li><b>Hotspots</b> de info: mirar ℹ️ → mostrar/ocultar tarjeta</li>
+            <li>Las <b>2 pantallas</b>: Menú → (gaze) → Recorrido</li>
+          </ul>
+          <div class="deliver"><b>Entrega:</b> escena VR jugable con gaze + teleport + hotspots (datos dummy).</div>
+        </div>
+        <div class="foot"><span class="hrs">≈ 6 h</span><span class="prac">reusa: Gaze</span></div>
+      </div>
+
+      <!-- ROL 2 -->
+      <div class="role b">
+        <div class="top">
+          <div class="rn">Rol 2</div>
+          <div class="rt">Escena 3D, UI &amp; Producción</div>
+          <div class="who">González</div>
+        </div>
+        <div class="in">
+          <ul class="chk">
+            <li>Conseguir <b>modelo 3D</b> de interior (Sketchfab gratis) + iluminar bonito</li>
+            <li>Colocar <b>puntos de teleport</b> y posiciones de hotspots (con Rol 1)</li>
+            <li><b>UI</b>: instrucciones, tarjetas de info, chips precio/m² + <b>branding</b></li>
+            <li><b>Integración</b> final de los 3 + <b>build del APK</b></li>
+            <li>Grabar el <b>video de 40 s</b> + armar el <b>flyer</b></li>
+          </ul>
+          <div class="deliver"><b>Entrega:</b> app integrada + APK + video + flyer.</div>
+        </div>
+        <div class="foot"><span class="hrs">≈ 6 h</span><span class="prac">reusa: Storyboard</span></div>
+      </div>
+
+      <!-- ROL 3 -->
+      <div class="role c">
+        <div class="top">
+          <div class="rn">Rol 3</div>
+          <div class="rt">Datos, Nube &amp; AR</div>
+          <div class="who">Mijangos</div>
+        </div>
+        <div class="in">
+          <ul class="chk">
+            <li><b>Firebase</b>: datos de la propiedad + guardar el <b>“lead”</b> (interés)</li>
+            <li><b>API REST</b> (UnityWebRequest): traer mapa/ubicación o hipoteca</li>
+            <li><b>Hilo</b> de carga: cargar modelo/datos sin congelar</li>
+            <li><b>AR Vuforia</b>: flyer (image target) → edificio 3D + botón “Ver VR”</li>
+          </ul>
+          <div class="deliver"><b>Entrega:</b> scripts Firebase/API/hilo + escena AR funcionando.</div>
+        </div>
+        <div class="foot"><span class="hrs">≈ 6 h</span><span class="prac">reusa: P1·P3·P5·P2</span></div>
+      </div>
+
+    </div>
+
+    <div class="sech mt">Recursos compartidos &amp; ritmo del sprint</div>
+    <div class="grid2">
+      <div class="box">
+        <h4>📦 Recursos compartidos</h4>
+        <ul>
+          <li>Repo Unity (rama nueva: <span class="mono">inmersatour-demo</span>)</li>
+          <li><b>1 modelo 3D</b> acordado entre todos (al inicio)</li>
+          <li>Proyecto <b>Firebase</b> + nombres de datos acordados</li>
+          <li>Storyboard y guion de video (ya hechos)</li>
+          <li>Modelos 3D: <b>gratis</b> de Sketchfab/Asset Store (nadie modela)</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>⏱️ Ritmo del sprint</h4>
+        <div class="timeline" style="flex-direction:column;gap:6px;">
+          <div class="tl"><div class="t">INICIO · 15 min juntos</div><div class="d">Acordar <b>modelo 3D</b> + <b>nombres de datos</b> en Firebase</div></div>
+          <div class="tl"><div class="t">HORA 3–4 · checkpoint</div><div class="d">Rol 1 pasa escena → Rol 3 conecta datos → Rol 2 mete modelo</div></div>
+          <div class="tl"><div class="t">ÚLTIMA HORA · todos</div><div class="d"><b>Build APK</b> + grabar <b>video</b>. Nada de features nuevas.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sech mt">Definición de “terminado” (Definition of Done)</div>
+    <div class="dod">
+      Abres el <b>APK</b> → <b>Instrucciones</b> → miras “INICIAR” → recorres <b>3 cuartos</b> con teleport → ves <b>info</b> (desde Firebase) → miras <b>“AGENDAR”</b> y guarda el lead → el <b>flyer AR</b> muestra el edificio 3D → <b>video de 40 s</b> grabado.
+      <br><b>Entregables:</b> <span class="mono">.unitypackage</span> · <span class="mono">.APK</span> · storyboard · video · flyer.
+    </div>
+
+    <div class="pageftr">
+      <span>InmersaTour · VR/AR Studio — Documento interno</span>
+      <span>1 demo · 3 personas · 6 h c/u · doble entrega</span>
+    </div>
+  </div>
+
+</div></div>
+</body>
+</html>

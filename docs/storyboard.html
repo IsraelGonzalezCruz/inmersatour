@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InmersaTour — Storyboard · Flyer · Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13233D; --ink2:#1E3357; --gold:#C8A24A; --gold-d:#A9842F;
+    --slate:#52617A; --muted:#8A98AD; --line:#E3E8F0; --bg:#F5F7FA; --card:#fff;
+    --screen:#0E1B30; --ok:#1E9E62; --okbg:#E6F5EE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;line-height:1.5;font-size:10.5pt;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .doc{max-width:900px;margin:0 auto;padding:14px;}
+  .sheet{background:var(--card);box-shadow:0 1px 3px rgba(19,35,61,.08),0 12px 34px rgba(19,35,61,.07);
+    border-radius:14px;padding:30px 34px;margin:16px 0;}
+  h2{font-size:16pt;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  h2 .n{font-family:'JetBrains Mono',monospace;color:var(--gold-d);font-size:11pt;}
+  .sub{color:var(--slate);font-size:9.5pt;margin-bottom:18px;}
+  h3{font-size:11pt;margin:0 0 8px;}
+
+  /* Cover */
+  .cover{background:linear-gradient(135deg,#0F1E36 0%,#1E3357 60%,#13243F 100%);color:#fff;
+    border-radius:16px;padding:34px 36px;position:relative;overflow:hidden;}
+  .cover::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,162,74,.32),transparent 70%);}
+  .cover .kick{font-family:'JetBrains Mono',monospace;letter-spacing:.22em;font-size:8.5pt;color:var(--gold);text-transform:uppercase;}
+  .cover h1{font-size:30pt;font-weight:800;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.05;}
+  .cover p{color:#C7D3E4;max-width:60ch;font-size:10.5pt;}
+  .cover .rule{width:52px;height:3px;background:var(--gold);border-radius:2px;margin:14px 0;}
+  .cover .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+  .cover .tag{border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:5px 12px;font-size:8pt;color:#E6EDF7;}
+
+  /* Phone mockups */
+  .screens{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;}
+  .phone{width:230px;margin:0 auto;}
+  .phone .frame{background:#0A1424;border:8px solid #243652;border-radius:26px;height:420px;position:relative;
+    overflow:hidden;box-shadow:0 8px 24px rgba(19,35,61,.18);}
+  .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:60px;height:6px;background:#1a2a44;border-radius:6px;}
+  .scr{position:absolute;inset:0;padding:26px 16px 14px;color:#EAF0FA;display:flex;flex-direction:column;}
+  .label{text-align:center;font-weight:600;font-size:9.5pt;margin-top:10px;}
+  .label .pill{font-family:'JetBrains Mono',monospace;font-size:7pt;background:var(--ink);color:#fff;border-radius:20px;padding:2px 8px;margin-left:6px;}
+
+  /* Screen 1 (menu) */
+  .brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:10pt;color:#fff;}
+  .brand .dot{width:14px;height:14px;border-radius:4px;background:var(--gold);}
+  .hero{height:78px;border-radius:8px;margin:10px 0;background:linear-gradient(135deg,#223a5e,#16243d);
+    border:1px solid #2c4straightforward;display:flex;align-items:center;justify-content:center;color:#6f86a8;font-size:7.5pt;border:1px dashed #3a517a;}
+  .ttl{font-size:8.5pt;font-weight:700;color:#fff;}
+  .meta7{font-size:7pt;color:#9fb1cc;margin-bottom:8px;}
+  .instr{background:#11203a;border:1px solid #26395a;border-radius:8px;padding:8px;font-size:6.8pt;color:#c4d2e8;margin-bottom:8px;}
+  .instr .it{display:flex;gap:6px;margin:3px 0;align-items:center;}
+  .ico{width:14px;height:14px;border-radius:50%;background:#26395a;display:inline-flex;align-items:center;justify-content:center;font-size:7pt;flex:0 0 auto;}
+  .btn{margin-top:auto;background:var(--gold);color:#1a1303;text-align:center;font-weight:800;font-size:9pt;border-radius:8px;padding:9px;}
+  .btnnote{text-align:center;font-size:6pt;color:#9fb1cc;margin-top:4px;}
+
+  /* Screen 2 (VR) */
+  .vrtop{display:flex;justify-content:space-between;font-size:6.5pt;color:#bcd; }
+  .chip{background:rgba(13,27,48,.85);border:1px solid #2c436a;border-radius:6px;padding:3px 6px;color:#dCE7F7;font-size:6.3pt;}
+  .vrmid{flex:1;position:relative;display:flex;align-items:center;justify-content:center;}
+  .reticle{width:34px;height:34px;border-radius:50%;border:2px solid #fff;position:relative;}
+  .reticle::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--gold);
+    border-right-color:transparent;border-bottom-color:transparent;transform:rotate(45deg);}
+  .reticle .c{position:absolute;top:50%;left:50%;width:4px;height:4px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);}
+  .hot{position:absolute;font-size:7pt;color:#0E1B30;background:var(--gold);border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 0 0 4px rgba(200,162,74,.25);}
+  .tp{position:absolute;width:26px;height:10px;border-radius:50%;border:2px solid #6ad0a0;color:#6ad0a0;font-size:5.5pt;display:flex;align-items:center;justify-content:center;background:rgba(13,30,22,.5);}
+  .infocard{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(13,27,48,.92);border:1px solid var(--gold);
+    border-radius:8px;padding:7px 9px;}
+  .infocard b{color:#fff;font-size:7.5pt;}
+  .infocard span{color:#bcd;font-size:6.5pt;display:block;}
+  .stereo{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.10);}
+
+  /* arrows / flow */
+  .flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 2px;
+    background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:12px;}
+  .step{font-size:8pt;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 9px;}
+  .arr{color:var(--gold-d);font-weight:800;}
+  .gaze{font-family:'JetBrains Mono',monospace;font-size:7pt;color:var(--gold-d);}
+
+  table{width:100%;border-collapse:collapse;font-size:9pt;margin-top:6px;}
+  th{background:var(--ink);color:#fff;text-align:left;padding:8px 10px;font-size:8pt;text-transform:uppercase;letter-spacing:.03em;}
+  td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--slate);vertical-align:top;}
+  td b{color:var(--ink);}
+  tr:nth-child(even) td{background:#FAFBFD;}
+  .ok{color:var(--ok);font-weight:700;}
+
+  /* Flyer */
+  .flyer-wrap{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start;}
+  .flyer{width:300px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(19,35,61,.12);}
+  .flyer .top{background:linear-gradient(135deg,#13243F,#1E3357);color:#fff;padding:16px 16px 12px;}
+  .flyer .top .b{display:flex;align-items:center;gap:6px;font-weight:800;font-size:11pt;}
+  .flyer .top .b .dot{width:14px;height:14px;background:var(--gold);border-radius:4px;}
+  .flyer .top h4{font-size:13pt;margin-top:8px;line-height:1.15;}
+  .flyer .photo{height:150px;background:repeating-linear-gradient(45deg,#dfe6ef,#dfe6ef 10px,#e9eef4 10px,#e9eef4 20px);
+    display:flex;align-items:center;justify-content:center;color:#7c8ba3;font-size:8pt;text-align:center;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);position:relative;}
+  .flyer .photo .corner{position:absolute;width:18px;height:18px;border:3px solid var(--gold);}
+  .flyer .bottom{padding:14px 16px;text-align:center;}
+  .flyer .cta{font-weight:800;color:var(--ink);font-size:9.5pt;}
+  .flyer .cta small{display:block;color:var(--slate);font-weight:500;font-size:7.5pt;margin-top:3px;}
+  .flyer .foot{margin-top:10px;font-size:7pt;color:var(--muted);}
+
+  .spec{background:#FBF7EC;border:1px solid #EAD9A8;border-left:3px solid var(--gold);border-radius:8px;padding:12px 14px;margin-top:10px;}
+  .spec h3{color:var(--gold-d);font-size:8.5pt;letter-spacing:.04em;text-transform:uppercase;}
+  .spec ul{margin:6px 0 0 16px;font-size:9pt;color:var(--slate);}
+  .spec li{margin:3px 0;}
+
+  .note{font-size:8pt;color:var(--muted);border-top:1px solid var(--line);margin-top:14px;padding-top:8px;}
+  @media print{
+    body{background:#fff;font-size:9.5pt;}
+    .doc{max-width:none;padding:0;}
+    .sheet,.cover{box-shadow:none;margin:0 0 8mm;border-radius:0;}
+    .sheet{break-inside:avoid;} .screens,.flyer-wrap,table,.flow{break-inside:avoid;}
+    @page{size:A4;margin:12mm;}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- COVER -->
+  <section class="cover">
+    <div class="kick">Recorridos inmobiliarios VR + AR</div>
+    <h1>InmersaTour</h1>
+    <div class="rule"></div>
+    <p>Storyboard, flyer y guion de video del demo. Cumple la rúbrica de la materia (VR Cardboard, 2 pantallas, 3+ prácticas) y es el producto que vendes a inmobiliarias.</p>
+    <div class="tags"><span class="tag">Unity + Google Cardboard</span><span class="tag">Vuforia AR</span><span class="tag">Firebase</span><span class="tag">API REST</span><span class="tag">Hilo de carga</span></div>
+  </section>
+
+  <!-- STORYBOARD -->
+  <section class="sheet">
+    <h2><span class="n">01</span> Storyboard — las 2 pantallas</h2>
+    <div class="sub">Entregable de la maestra (foto/scan) + guía de construcción para el equipo.</div>
+
+    <div class="screens">
+      <!-- PANTALLA 1 -->
+      <div>
+        <div class="phone"><div class="frame"><div class="notch"></div><div class="scr">
+          <div class="brand"><span class="dot"></span> InmersaTour</div>
+          <div class="hero">[ Foto de la propiedad ]</div>
+          <div class="ttl">Departamento Modelo — Polanco</div>
+          <div class="meta7">$4,200,000 · 92 m² · 2 rec.</div>
+          <div class="instr">
+            <div class="it"><span class="ico">👁</span> Mira un punto <b>2 s</b> para activarlo</div>
+            <div class="it"><span class="ico">🚶</span> Mira el piso para <b>teletransportarte</b></div>
+            <div class="it"><span class="ico">ℹ️</span> Mira un objeto para ver su <b>info</b></div>
+          </div>
+          <div class="btn">INICIAR RECORRIDO</div>
+          <div class="btnnote">Toca o mira 2 s para entrar al visor</div>
+        </div></div></div>
+        <div class="label">Pantalla 1 · Instrucciones / Menú <span class="pill">SIN VR</span></div>
+      </div>
+
+      <!-- PANTALLA 2 -->
+      <div>
+        <div class="phone"><div class="frame"><div class="notch"></div><div class="scr" style="padding:24px 12px 12px;">
+          <div class="vrtop">
+            <span class="chip">$4.2M · 92m²</span><span class="chip">Sala</span>
+          </div>
+          <div class="vrmid">
+            <div class="stereo"></div>
+            <div class="hot" style="top:18%;left:20%;">ℹ</div>
+            <div class="hot" style="top:30%;right:16%;">ℹ</div>
+            <div class="reticle"><span class="c"></span></div>
+            <div class="tp" style="bottom:26%;left:30%;">ir →</div>
+            <div class="infocard"><b>Cocina integral — 12 m²</b><span>Cubierta de cuarzo · electro incluido</span></div>
+          </div>
+        </div></div></div>
+        <div class="label">Pantalla 2 · Recorrido VR <span class="pill">CARDBOARD</span></div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <span class="step">Pantalla 1</span>
+      <span class="arr">→</span><span class="gaze">[mirar "INICIAR" 2s]</span><span class="arr">→</span>
+      <span class="step">Pantalla 2 (VR)</span>
+      <span class="arr">→</span><span class="gaze">[mirar piso → teletransporte]</span><span class="arr">→</span>
+      <span class="step">Recorre cuartos</span>
+      <span class="arr">→</span><span class="gaze">[mirar ℹ → info]</span><span class="arr">→</span>
+      <span class="step">Mirar "AGENDAR" 2s → guarda lead</span>
+    </div>
+    <div class="note"><b>Vista en el visor:</b> la Pantalla 2 se muestra en estéreo (dividida para los dos ojos); aquí se dibuja un ojo por claridad. El <b>retículo</b> central se llena en 2 s al fijar la mirada. <b>Bonus AR:</b> apuntar la cámara al flyer (sección 03) hace aparecer el edificio en 3D con botón “Ver recorrido VR”.</div>
+  </section>
+
+  <!-- RUBRICA -->
+  <section class="sheet">
+    <h2><span class="n">02</span> Cómo cumple la rúbrica (para la maestra)</h2>
+    <div class="sub">Cada requisito del documento, cubierto. Reusan prácticas que ya tienen hechas.</div>
+    <table>
+      <tr><th style="width:34%">Requisito</th><th>Cómo se cumple</th></tr>
+      <tr><td><b>VR 2.º nivel (Cardboard)</b></td><td>Pantalla 2 = recorrido inmersivo con visor <span class="ok">✔</span></td></tr>
+      <tr><td><b>Mínimo 2 pantallas</b></td><td>Instrucciones (P1) → Recorrido VR (P2) <span class="ok">✔</span></td></tr>
+      <tr><td><b>UI</b></td><td>Menú, botón INICIAR, chips de precio/m², tarjetas de info <span class="ok">✔</span></td></tr>
+      <tr><td><b>UI en RV (gaze/retícula)</b></td><td>Retícula por tiempo (2 s) sobre hotspots y puntos de teletransporte <span class="ok">✔</span></td></tr>
+      <tr><td><b>Modelo 3D de escenario</b></td><td>Interior/departamento 3D recorrible <span class="ok">✔</span></td></tr>
+      <tr><td><b>Objetivo claro</b></td><td>“Recorre las habitaciones, consulta la info y agenda tu interés” <span class="ok">✔</span></td></tr>
+      <tr><td><b>3 de 5 prácticas (en código)</b></td><td><b>P3 Firebase</b> (datos de la propiedad + guardar lead) · <b>P5 API/Web</b> (UnityWebRequest: mapa/hipoteca) · <b>P1 Concurrencia</b> (hilo que carga el modelo sin congelar). Bonus <b>P2 Vuforia AR</b> = 4.ª <span class="ok">✔</span></td></tr>
+      <tr><td><b>Entregables</b></td><td><span class="mono">.unitypackage</span> + <b>APK</b> + este storyboard <span class="ok">✔</span></td></tr>
+    </table>
+  </section>
+
+  <!-- FLYER -->
+  <section class="sheet">
+    <h2><span class="n">03</span> Flyer AR (imprimible)</h2>
+    <div class="sub">Es el “gancho” de venta y, a la vez, el <b>image target</b> de Vuforia.</div>
+    <div class="flyer-wrap">
+      <div>
+        <div class="flyer">
+          <div class="top"><div class="b"><span class="dot"></span> InmersaTour</div><h4>Recorre esta propiedad en 3D</h4></div>
+          <div class="photo">
+            <span class="corner" style="top:8px;left:8px;border-right:0;border-bottom:0;"></span>
+            <span class="corner" style="top:8px;right:8px;border-left:0;border-bottom:0;"></span>
+            <span class="corner" style="bottom:8px;left:8px;border-right:0;border-top:0;"></span>
+            <span class="corner" style="bottom:8px;right:8px;border-left:0;border-top:0;"></span>
+            [ FOTO REAL de la propiedad<br>(con mucho detalle/contraste) ]
+          </div>
+          <div class="bottom">
+            <div class="cta">📷 Apunta tu cámara aquí<small>y mira la propiedad cobrar vida en 3D</small></div>
+            <div class="foot">InmersaTour · recorridos VR/AR · tel / @usuario</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="spec">
+          <h3>Especificación del flyer</h3>
+          <ul>
+            <li><b>Tamaño:</b> media carta o carta, papel mate (el brillo confunde a la cámara).</li>
+            <li><b>Imagen central = la foto real de la propiedad</b> con mucho detalle y contraste. Eso le da a Vuforia los “feature points” que necesita para reconocerlo.</li>
+            <li><b>Evita:</b> imágenes lisas, repetitivas o muy simétricas (mal target). Sube la foto al portal de Vuforia y apunta a ★★★★★ de “rating”.</li>
+            <li><b>Las 4 esquinas doradas</b> ayudan a encuadrar y se ven profesionales.</li>
+            <li><b>Uno por propiedad:</b> cambias la foto y listo (reutilizable).</li>
+          </ul>
+        </div>
+        <div class="note">Flujo AR: el cliente apunta el celular al flyer → aparece el <b>edificio/depto en 3D</b> flotando sobre el papel → botón “Ver recorrido VR” lo manda a la Pantalla 2. <b>Es el momento “wow” que cierra la venta.</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="sheet">
+    <h2><span class="n">04</span> Guion del video de venta (40 s)</h2>
+    <div class="sub">El arma de ventas: lo grabas una vez y lo mandas por WhatsApp a cada agente.</div>
+    <table>
+      <tr><th style="width:12%">Tiempo</th><th style="width:34%">Toma (qué se ve)</th><th>Texto en pantalla / voz</th></tr>
+      <tr><td><b>0–4 s</b></td><td>Logo InmersaTour sobre foto de un depto bonito</td><td>“¿Y si tu cliente recorriera la propiedad… sin salir de tu oficina?”</td></tr>
+      <tr><td><b>4–11 s</b></td><td>Mano apunta el celular al <b>flyer</b> → el edificio sale en 3D (AR)</td><td>“Apunta. Y la propiedad cobra vida.” <span class="mono">(momento WOW)</span></td></tr>
+      <tr><td><b>11–26 s</b></td><td>POV con el visor: recorrido VR, retícula teletransportando de cuarto en cuarto, tarjetas de info apareciendo</td><td>“Recórrela completa, en 3D, con solo mirar.”</td></tr>
+      <tr><td><b>26–33 s</b></td><td>Chips de precio/m²/recámaras + mirada sobre “AGENDAR” → ✔ “interés registrado”</td><td>“Info al instante. Y captura el interés del cliente automáticamente.”</td></tr>
+      <tr><td><b>33–40 s</b></td><td>Logo + datos de contacto</td><td>“InmersaTour. Recorridos VR/AR para tus propiedades. Escríbenos.” + tel/@</td></tr>
+    </table>
+    <div class="note"><b>Tips:</b> graba vertical (para WhatsApp/Reels), música ligera, sin narración complicada (texto en pantalla basta). 40 s máximo: si el agente no se engancha en 10 s, perdiste. La toma AR (4–11 s) es la más importante — repítela hasta que salga limpia.</div>
+  </section>
+
+</div>
+</body>
+</html>

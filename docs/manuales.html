@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InmersaTour — Manuales por persona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#101D33;--gold:#C8A24A;--gold-d:#A9842F;--slate:#54627A;--muted:#8A98AD;--line:#E5EAF1;--bg:#EEF1F6;
+    --a:#2E6FB0;--b:#BE972F;--c:#1E9E62;--code:#0E1A2C;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:10pt;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .doc{max-width:880px;margin:0 auto;padding:16px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* Cover */
+  .cover{background:linear-gradient(135deg,#0D1A30,#1C3052 60%,#11203A);color:#fff;border-radius:14px;padding:24px 28px;position:relative;overflow:hidden;margin-bottom:14px;}
+  .cover::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(200,162,74,.32),transparent 70%);}
+  .brand{display:flex;align-items:center;gap:10px;position:relative;}
+  .logo{width:30px;height:30px;transform:rotate(45deg);background:linear-gradient(135deg,var(--gold),#E6C97A);border-radius:6px;box-shadow:0 0 0 4px rgba(200,162,74,.18);}
+  .logo::after{content:"";position:absolute;inset:7px;border:2px solid #0D1A30;border-radius:3px;}
+  .bn{font-weight:800;font-size:13pt;}.bn small{display:block;font-family:'JetBrains Mono',monospace;font-size:6.5pt;letter-spacing:.26em;color:var(--gold);}
+  .cover h1{font-size:16pt;margin-top:12px;position:relative;}
+  .cover p{color:#C6D3E5;font-size:9pt;margin-top:4px;position:relative;max-width:64ch;}
+
+  /* Manual section */
+  .man{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(16,29,51,.08),0 12px 30px rgba(16,29,51,.06);margin-bottom:16px;}
+  .mhead{padding:16px 24px;color:#fff;}
+  .man.a .mhead{background:linear-gradient(135deg,#2E6FB0,#244F86);}
+  .man.b .mhead{background:linear-gradient(135deg,#BE972F,#8E6E20);}
+  .man.c .mhead{background:linear-gradient(135deg,#1E9E62,#157A4A);}
+  .mhead .rn{font-family:'JetBrains Mono',monospace;font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;opacity:.9;}
+  .mhead h2{font-size:15pt;margin-top:2px;}
+  .mhead .who{display:inline-block;margin-top:6px;background:rgba(255,255,255,.2);padding:3px 11px;border-radius:20px;font-size:8.5pt;font-weight:700;}
+  .mhead .mis{margin-top:8px;font-size:9pt;color:#fff;opacity:.95;}
+  .mbody{padding:18px 24px 22px;}
+
+  h3{font-size:9.5pt;margin:16px 0 7px;display:flex;align-items:center;gap:7px;}
+  h3:first-child{margin-top:0;}
+  h3 .b{width:18px;height:18px;border-radius:5px;background:var(--ink);color:#fff;font-size:8pt;display:inline-flex;align-items:center;justify-content:center;font-weight:700;}
+  ul{list-style:none;}li{font-size:9pt;color:var(--slate);padding-left:15px;position:relative;margin:4px 0;}
+  li::before{content:"▸";position:absolute;left:0;color:var(--gold-d);}
+  ol{margin-left:18px;font-size:9pt;color:var(--slate);}ol li{padding-left:3px;}ol li::before{content:none;}
+  b{color:var(--ink);}
+
+  .codewrap{margin:8px 0;border-radius:9px;overflow:hidden;border:1px solid #1d2c44;}
+  .codetop{background:#14233b;color:#9fb3d0;font-family:'JetBrains Mono',monospace;font-size:7.5pt;padding:5px 11px;display:flex;justify-content:space-between;align-items:center;}
+  .codetop .reuse{color:var(--gold);font-weight:600;}
+  pre{background:var(--code);color:#D6E2F2;font-family:'JetBrains Mono',monospace;font-size:7.6pt;line-height:1.45;padding:11px 13px;overflow-x:auto;white-space:pre;}
+  pre .c{color:#6f8bb0;}   /* comentarios via spans si quisiera; aquí plano */
+
+  .tip{background:#FBF7EC;border:1px solid #EAD9A8;border-left:3px solid var(--gold);border-radius:8px;padding:9px 12px;margin:8px 0;font-size:8.6pt;color:var(--slate);}
+  .tip b{color:var(--gold-d);}
+  .done{background:#E9F6EF;border:1px solid #BFE4CF;border-left:3px solid var(--c);border-radius:8px;padding:10px 13px;font-size:9pt;color:#1d5a3c;margin-top:12px;}
+  .done b{color:#10402a;}
+
+  @media print{
+    body{background:#fff;font-size:9pt;}.doc{max-width:none;padding:0;}
+    .cover,.man{box-shadow:none;border-radius:0;}
+    .man{break-before:page;break-inside:avoid-page;}
+    .codewrap,.done,.tip{break-inside:avoid;}
+    @page{size:A4;margin:11mm;}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="cover">
+    <div class="brand"><div class="logo"></div><div class="bn">InmersaTour<small>V R · A R   S T U D I O</small></div></div>
+    <h1>Manuales por persona — Demo Recorrido VR/AR</h1>
+    <p>Cada quien lee su sección. Trae el código exacto a reusar de tus prácticas, cómo usarlo y los pasos. Sprint de 6 h. Regla de oro: <b style="color:#fff">no modelar nada</b> (3D gratis) y <b style="color:#fff">reusar</b> lo que ya hicieron.</p>
+  </div>
+
+  <!-- ============ ROL 1 ============ -->
+  <section class="man a">
+    <div class="mhead">
+      <div class="rn">Manual · Rol 1</div>
+      <h2>VR &amp; Interacción</h2>
+      <div class="who">👤 Méndez</div>
+      <div class="mis">🎯 Que la mirada funcione como “clic”: teletransporte entre cuartos y hotspots de info, en las 2 pantallas.</div>
+    </div>
+    <div class="mbody">
+
+      <h3><span class="b">1</span> Setup (una vez)</h3>
+      <ul>
+        <li>Importa la cámara <b>Cardboard</b> del sample “Hello Cardboard” (ya está en el proyecto) a la escena <b>Recorrido</b>.</li>
+        <li>Crea una <b>capa</b> nueva llamada <b class="mono">Interactive</b> (Layers) — ahí irán hotspots y teleports.</li>
+        <li>Pon un <b>Canvas en World Space</b> frente a la cámara con una <b>Image radial 360</b> = el retículo.</li>
+      </ul>
+
+      <h3><span class="b">2</span> Código — pega estos 4 scripts</h3>
+      <div class="tip"><b>Cómo usarlo:</b> crea cada archivo <span class="mono">.cs</span>, y arrastra el componente al objeto indicado. Reusa la lógica de gaze que ya hiciste en OVERCHARGE.</div>
+
+      <div class="codewrap"><div class="codetop"><span>GazeInteractor.cs — va en la CÁMARA</span><span class="reuse">núcleo</span></div><pre>using UnityEngine;
+using UnityEngine.UI;
+
+public class GazeInteractor : MonoBehaviour
+{
+    public float dwellTime = 2f;     // seg para "dar clic" con la mirada
+    public float maxDistance = 30f;
+    public LayerMask gazeLayers;     // marca la capa Interactive
+    public Image reticleFill;        // Image radial 360 (se llena)
+
+    IGazeTarget current; float timer;
+
+    void Update()
+    {
+        Ray ray = new Ray(transform.position, transform.forward);
+        IGazeTarget hit = null;
+        if (Physics.Raycast(ray, out RaycastHit info, maxDistance, gazeLayers))
+            hit = info.collider.GetComponent&lt;IGazeTarget&gt;();
+
+        if (hit != current) { current?.OnGazeExit(); current = hit; timer = 0f; current?.OnGazeEnter(); }
+
+        if (current != null) {
+            timer += Time.deltaTime;
+            if (reticleFill) reticleFill.fillAmount = timer / dwellTime;
+            if (timer >= dwellTime) {            // ¡activado!
+                current.OnGazeActivate(); timer = 0f;
+                if (reticleFill) reticleFill.fillAmount = 0f;
+            }
+        } else if (reticleFill) reticleFill.fillAmount = 0f;
+    }
+}
+
+public interface IGazeTarget { void OnGazeEnter(); void OnGazeExit(); void OnGazeActivate(); }</pre></div>
+
+      <div class="codewrap"><div class="codetop"><span>TeleportPoint.cs — va en cada MARCADOR de piso (con Collider, capa Interactive)</span></div><pre>using UnityEngine;
+
+public class TeleportPoint : MonoBehaviour, IGazeTarget
+{
+    public Transform playerRig;   // el objeto que contiene la cámara
+    public GameObject marker;     // visual del punto (opcional)
+
+    public void OnGazeEnter() { if (marker) marker.transform.localScale = Vector3.one * 1.3f; }
+    public void OnGazeExit()  { if (marker) marker.transform.localScale = Vector3.one; }
+    public void OnGazeActivate() {
+        Vector3 p = transform.position; p.y = playerRig.position.y;
+        playerRig.position = p;   // "salta" a este cuarto
+    }
+}</pre></div>
+
+      <div class="codewrap"><div class="codetop"><span>InfoHotspot.cs — va en cada ícono ℹ️ (con Collider, capa Interactive)</span></div><pre>using UnityEngine; using TMPro;
+
+public class InfoHotspot : MonoBehaviour, IGazeTarget
+{
+    [TextArea] public string titulo  = "Cocina integral — 12 m2";
+    [TextArea] public string detalle = "Cubierta de cuarzo, electro incluido";
+    public GameObject infoCard;           // panel world-space
+    public TMP_Text tituloTxt, detalleTxt;
+
+    public void OnGazeEnter() {}  public void OnGazeExit() {}
+    public void OnGazeActivate() {
+        tituloTxt.text = titulo; detalleTxt.text = detalle;
+        infoCard.SetActive(!infoCard.activeSelf);   // mostrar/ocultar
+    }
+}</pre></div>
+
+      <div class="codewrap"><div class="codetop"><span>StartButton.cs — va en el botón "INICIAR" de la Pantalla 1</span></div><pre>using UnityEngine; using UnityEngine.SceneManagement;
+
+public class StartButton : MonoBehaviour, IGazeTarget
+{
+    public string vrSceneName = "Recorrido";
+    public void OnGazeEnter() {} public void OnGazeExit() {}
+    public void OnGazeActivate() { SceneManager.LoadScene(vrSceneName); }
+}</pre></div>
+
+      <h3><span class="b">3</span> Pasos en orden</h3>
+      <ol>
+        <li>Cámara con <b>GazeInteractor</b>; asigna <b>gazeLayers = Interactive</b> y el <b>reticleFill</b>.</li>
+        <li>Cada hotspot/teleport: un GameObject con <b>Collider</b>, capa <b>Interactive</b>, y su script.</li>
+        <li>Coordina con <b>Rol 2</b> las posiciones (él pone el modelo; tú pones los puntos).</li>
+        <li>Botón INICIAR en Pantalla 1 con <b>StartButton</b> → carga la escena <b>Recorrido</b>.</li>
+      </ol>
+
+      <div class="done"><b>✅ Listo cuando:</b> miras un punto de piso 2 s y “saltas” de cuarto; miras un ℹ️ y aparece su tarjeta; y desde el menú entras al recorrido con la mirada.</div>
+    </div>
+  </section>
+
+  <!-- ============ ROL 2 ============ -->
+  <section class="man b">
+    <div class="mhead">
+      <div class="rn">Manual · Rol 2</div>
+      <h2>Escena 3D, UI &amp; Producción</h2>
+      <div class="who">👤 González</div>
+      <div class="mis">🎯 Que se vea BONITO y profesional (es lo que vende) + integrar todo, sacar el APK y grabar el video.</div>
+    </div>
+    <div class="mbody">
+
+      <h3><span class="b">1</span> Escena 3D (la base visual)</h3>
+      <ul>
+        <li>Baja <b>1 modelo de interior</b> gratis (Sketchfab / Unity Asset Store: busca “apartment interior low poly”). <b>No modeles.</b></li>
+        <li>Impórtalo, céntralo, escala real (una puerta ≈ 2 m). Agrega <b>Directional Light</b> + ambiente suave (URP).</li>
+        <li>Pon <b>GameObjects vacíos</b> donde irán los teleports (centro de cada cuarto) y hotspots (sobre objetos). Dáselos a <b>Rol 1</b>.</li>
+      </ul>
+
+      <h3><span class="b">2</span> UI (en World Space — obligatorio en VR)</h3>
+      <ul>
+        <li><b>Pantalla 1:</b> Canvas con logo InmersaTour, texto de instrucciones, botón <b>INICIAR</b>.</li>
+        <li><b>Tarjeta de info</b> (la que prende el hotspot): panel con 2 textos TMP (título + detalle), inicia <b>desactivada</b>.</li>
+        <li><b>Chips</b> arriba: precio / m² / recámaras (los llena Rol 3 desde Firebase).</li>
+        <li><b>Branding:</b> navy + dorado, mismo look del storyboard. Logo en ambas pantallas.</li>
+      </ul>
+
+      <div class="tip"><b>Script chico que sí te toca</b> (enlazar un TMP a un dato): pásaselo a Rol 3 para que lo llene, o úsalo tú con texto fijo de prueba.</div>
+      <div class="codewrap"><div class="codetop"><span>InfoBinder.cs — opcional, para mostrar un texto en la UI</span></div><pre>using UnityEngine; using TMPro;
+public class InfoBinder : MonoBehaviour {
+    public TMP_Text destino;
+    public void Set(string valor) { if (destino) destino.text = valor; }
+}</pre></div>
+
+      <h3><span class="b">3</span> Integración + Build + Video</h3>
+      <ol>
+        <li><b>Junta</b> las 3 partes en la rama <span class="mono">inmersatour-demo</span> (escena de Rol 1 + modelo tuyo + scripts de Rol 3).</li>
+        <li><b>Build Settings → Android</b>, escenas: <b>Menu</b> y <b>Recorrido</b>. (El fix de Gradle <b class="mono">appcompat</b> ya está puesto.) → genera <b>OVERCHARGE/InmersaTour.apk</b>.</li>
+        <li><b>Graba el video de 40 s</b> siguiendo el guion (la toma AR es la clave). Vertical, música ligera.</li>
+        <li>Arma el <b>flyer</b> (foto real de la propiedad como image target).</li>
+      </ol>
+
+      <div class="done"><b>✅ Listo cuando:</b> la app se ve profesional, las 2 pantallas conectan, sale el <b>APK</b> instalable y tienes el <b>video</b> + <b>flyer</b> listos para enseñar.</div>
+    </div>
+  </section>
+
+  <!-- ============ ROL 3 ============ -->
+  <section class="man c">
+    <div class="mhead">
+      <div class="rn">Manual · Rol 3</div>
+      <h2>Datos, Nube &amp; AR</h2>
+      <div class="who">👤 Mijangos</div>
+      <div class="mis">🎯 Reusar TUS prácticas: Firebase (P3) + API (P5) + hilo (P1) + Vuforia AR (P2). Casi copy-paste.</div>
+    </div>
+    <div class="mbody">
+
+      <h3><span class="b">1</span> Firebase — datos + guardar lead <span class="mono" style="color:var(--gold-d);font-size:8pt">(reusa tu P3)</span></h3>
+      <div class="tip"><b>Es tu mismo patrón de Registro():</b> <span class="mono">CheckAndFixDependenciesAsync</span> + <span class="mono">Child().GetValueAsync()/SetValueAsync()</span>. Solo cambian los nombres de los nodos.</div>
+      <div class="codewrap"><div class="codetop"><span>PropertyData.cs</span><span class="reuse">reusa P3</span></div><pre>using Firebase; using Firebase.Database; using Firebase.Extensions; using UnityEngine;
+
+public class PropertyData : MonoBehaviour
+{
+    DatabaseReference reference;
+
+    void Start() {
+        FirebaseApp.CheckAndFixDependenciesAsync().ContinueWithOnMainThread(task =&gt; {
+            reference = FirebaseDatabase.DefaultInstance.RootReference;
+            LeerPropiedad();
+        });
+    }
+
+    void LeerPropiedad() {
+        reference.Child("propiedad").Child("precio").GetValueAsync().ContinueWithOnMainThread(t =&gt; {
+            if (t.IsCompleted) Debug.Log("Precio: " + t.Result.Value);
+            // TODO: mandar a la UI (chip de precio). Igual para m2, recamaras, info por cuarto.
+        });
+    }
+
+    // Llamar cuando el cliente mira "AGENDAR":
+    public void GuardarLead(string nombre, string tel) {
+        string id = System.DateTime.UtcNow.Ticks.ToString();
+        reference.Child("leads").Child(id).Child("nombre").SetValueAsync(nombre);
+        reference.Child("leads").Child(id).Child("tel").SetValueAsync(tel);
+        Debug.Log("Lead guardado en Firebase.");
+    }
+}</pre></div>
+
+      <h3><span class="b">2</span> API REST <span class="mono" style="color:var(--gold-d);font-size:8pt">(reusa tu P5)</span></h3>
+      <div class="tip"><b>Idéntico a tu práctica de YGOPRODeck:</b> <span class="mono">UnityWebRequest.Get</span> + corutina + <span class="mono">downloadHandler.text</span>. Solo cambia la URL y la clase JSON (ej: mapa, ubicación o cálculo de hipoteca).</div>
+      <div class="codewrap"><div class="codetop"><span>ApiService.cs</span><span class="reuse">reusa P5</span></div><pre>using System.Collections; using UnityEngine; using UnityEngine.Networking;
+
+public class ApiService : MonoBehaviour
+{
+    public void Consultar(string q) { StartCoroutine(Get(q)); }
+
+    IEnumerator Get(string q) {
+        string url = "https://api.ejemplo.com/dato?q=" + UnityWebRequest.EscapeURL(q); // CAMBIA la API
+        using (UnityWebRequest req = UnityWebRequest.Get(url)) {
+            yield return req.SendWebRequest();
+            if (req.result == UnityWebRequest.Result.Success) {
+                string json = req.downloadHandler.text;
+                Debug.Log(json);
+                // TODO: JsonUtility.FromJson&lt;TuClase&gt;(json) y mostrar en UI
+            } else Debug.LogError(req.error);
+        }
+    }
+}</pre></div>
+
+      <h3><span class="b">3</span> Hilo de carga <span class="mono" style="color:var(--gold-d);font-size:8pt">(reusa tu P1)</span></h3>
+      <div class="tip"><b>Mismo patrón que tu FlightThread:</b> <span class="mono">new Thread</span> + <span class="mono">IsBackground</span> + bandera + <span class="mono">Join()</span>. No toques objetos de Unity dentro del hilo.</div>
+      <div class="codewrap"><div class="codetop"><span>AsyncLoader.cs</span><span class="reuse">reusa P1</span></div><pre>using System.Threading; using UnityEngine;
+
+public class AsyncLoader : MonoBehaviour
+{
+    Thread worker; volatile bool done;
+
+    void Start() {
+        worker = new Thread(Trabajo) { IsBackground = true };
+        worker.Start();
+    }
+    void Trabajo() {           // hilo 2.º: cálculo pesado (parsear datos, precalcular posiciones)
+        // ...nada de Time.time ni GameObjects aquí...
+        done = true;
+    }
+    void Update() { if (done) { done = false; Debug.Log("Datos listos (hilo secundario)"); } }
+    void OnDestroy() { if (worker != null && worker.IsAlive) worker.Join(); }
+}</pre></div>
+
+      <h3><span class="b">4</span> Vuforia AR — el “wow” <span class="mono" style="color:var(--gold-d);font-size:8pt">(reusa tu P2)</span></h3>
+      <ul>
+        <li>Importa <b>Vuforia</b>, crea <b>Image Target</b> = la foto del <b>flyer</b>. Hijo del target = el <b>modelo 3D</b> del edificio.</li>
+        <li>En el evento <b>OnTargetFound</b> muestra un botón “Ver recorrido VR” → carga la escena <b>Recorrido</b>.</li>
+      </ul>
+      <div class="codewrap"><div class="codetop"><span>OnFlyerDetected.cs — en el Image Target</span></div><pre>using UnityEngine; using UnityEngine.SceneManagement;
+public class OnFlyerDetected : MonoBehaviour {
+    public GameObject botonVerVR;
+    public void Detectado() { if (botonVerVR) botonVerVR.SetActive(true); }  // conecta a OnTargetFound
+    public void Perdido()   { if (botonVerVR) botonVerVR.SetActive(false); }
+    public void IrAlRecorrido() { SceneManager.LoadScene("Recorrido"); }    // botón
+}</pre></div>
+
+      <div class="done"><b>✅ Listo cuando:</b> la UI muestra precio/info desde <b>Firebase</b>, “AGENDAR” guarda un <b>lead</b>, la <b>API</b> trae un dato externo, y apuntar al <b>flyer</b> muestra el edificio 3D con botón a VR.</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
