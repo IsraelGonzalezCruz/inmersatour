@@ -52,9 +52,9 @@ Flyer (AR)  →  "Ver recorrido"  →  Pantalla de instrucciones  →  Recorrido
 ## 👥 Equipo
 | | Rol | GitHub |
 |---|---|---|
-| **Israel González Cruz** | Producto · Escena 3D · UI · Producción | [@IsraelGonzalezCruz](https://github.com/IsraelGonzalezCruz) |
+| **Israel González** | Producto · Escena 3D · UI · Producción | [@IsraelGonzalezCruz](https://github.com/IsraelGonzalezCruz) |
 | **Leonardo Méndez** | VR & Interacción | [@LeonardoMendez-FI](https://github.com/LeonardoMendez-FI) |
-| **Ximena Mijangos** | Datos · Nube · AR | <!-- TODO: @usuario --> @por-definir |
+| **Ximena Mijangos** | Datos · Nube · AR | <!-- TODO: @usuario --> [@Ximena Sarai Mijangos Chávez](https://github.com/ximeholic) |
 
 ## 📈 Modelo de negocio
 **B2B** a inmobiliarias y desarrolladoras: **$2,000–5,000 MXN por propiedad** o **retainer mensual** por catálogo. Software reutilizable → **margen alto y costo marginal casi nulo**.
